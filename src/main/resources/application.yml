@@ -1,0 +1,46 @@
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
+    org.springframework.web: INFO
+    com.keserugr.redisexercise: DEBUG
+
+spring:
+  application:
+    name: RedisExercise
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+      cache-null-values: false
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/redis_exercise?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+  security:
+    jwt:
+      secret-key: sc8nJQtAZgNOHlr6rI8WYv6UpTqQa8nqHXJr4Bwyjr6h1OZAtk76Zu0w9eqAm6niXBlmIE6NGwzRvdeWpvAspw==
+      expiration: 86400000 # a day
+      refresh-token:
+        expiration: 604800000 # 7 days
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+server:
+  port: 8080
